@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buku Foto 9:16</title>
+
+<style>
+body{
+    margin:0;
+    background:#111;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    font-family:Arial, sans-serif;
+}
+
+.book{
+    width:95%;
+    max-width:350px;
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,0.5);
+}
+
+.page{
+    display:none;
+    position:relative;
+    width:100%;
+    aspect-ratio:9/16; /* RASIO 9:16 */
+    background:black;
+}
+
+.page img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.page.active{
+    display:block;
+    animation:fade 0.4s ease;
+}
+
+@keyframes fade{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+.page-number{
+    position:absolute;
+    bottom:10px;
+    right:15px;
+    background:rgba(0,0,0,0.6);
+    color:white;
+    padding:5px 10px;
+    border-radius:12px;
+    font-size:13px;
+}
+
+.controls{
+    display:flex;
+    justify-content:space-between;
+    padding:12px;
+    background:#f0f0f0;
+}
+
+button{
+    padding:8px 18px;
+    border:none;
+    border-radius:8px;
+    background:#111;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:disabled{
+    background:#999;
+}
+</style>
+</head>
+
+<body>
+
+<div class="book">
+
+    <div class="page active">
+        <img src="sampul.png">
+        <div class="page-number">0 / 8</div>
+    </div>
+
+    <div class="page">
+        <img src="foto1.png">
+        <div class="page-number">1 / 8</div>
+    </div>
+
+    <div class="page">
+        <img src="foto2.png">
+        <div class="page-number">2 / 8</div>
+    </div>
+
+    <div class="page">
+        <img src="foto3.png">
+        <div class="page-number">3 / 8</div>
+    </div>
+
+    <div class="page">
+        <img src="foto4.png">
+        <div class="page-number">4 / 8</div>
+    </div>
+
+    <div class="page">
+        <img src="foto5.png">
+        <div class="page-number">5 / 8</div>
+    </div>
+
+    <div class="page">
+        <img src="foto6.png">
+        <div class="page-number">6 / 8</div>
+    </div>
+
+    <div class="page">
+        <img src="foto7.png">
+        <div class="page-number">7 / 8</div>
+    </div>
+
+    <div class="page">
+        <img src="foto8.png">
+        <div class="page-number">8 / 8</div>
+    </div>
+
+    <div class="controls">
+        <button onclick="prevPage()" id="backBtn">Back</button>
+        <button onclick="nextPage()" id="nextBtn">Next</button>
+    </div>
+
+</div>
+
+<script>
+let currentPage = 0;
+const pages = document.querySelectorAll('.page');
+const backBtn = document.getElementById('backBtn');
+const nextBtn = document.getElementById('nextBtn');
+
+function showPage(index){
+    pages.forEach(page => page.classList.remove('active'));
+    pages[index].classList.add('active');
+
+    backBtn.disabled = index === 0;
+    nextBtn.disabled = index === pages.length - 1;
+}
+
+function nextPage(){
+    if(currentPage < pages.length - 1){
+        currentPage++;
+        showPage(currentPage);
+    }
+}
+
+function prevPage(){
+    if(currentPage > 0){
+        currentPage--;
+        showPage(currentPage);
+    }
+}
+
+showPage(currentPage);
+</script>
+
+</body>
+</html>
